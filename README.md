@@ -1,6 +1,6 @@
 # Recruit Ready
 
-An AI career coach for members of Cornell's NSBE and Design Consulting at Cornell (DCC), built by the Gemini Campus Club at Cornell with Google AI Studio.
+An AI career coach for Cornell students recruiting for engineering, product design/UX and consulting roles, built by the Gemini Campus Club at Cornell with Google AI Studio.
 
 - **Bullet Glow-Up:** rewrites resume bullets with stronger verbs and honest impact.
 - **Mock Interview:** one question at a time with STAR feedback.
