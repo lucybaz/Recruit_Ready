@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recruit Ready · NSBE × DCC × Gemini Campus Club at Cornell</title>
+
+  <!-- Google Sans-style typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      /* Cornell Carnelian & Crimson Palette */
+      --cornell-dark: #7d1111;
+      --cornell-red: #b31b1b;
+      --cornell-bright: #d9383a;
+      --cornell-rose: #fff2f2;
+      --cornell-blush: #fde8e8;
+      --cornell-tint: rgba(179, 27, 27, 0.08);
+
+      /* Surfaces & Text */
+      --bg-canvas: #fdf6f6;
+      --glass-bg: rgba(255, 255, 255, 0.84);
+      --sidebar-bg: rgba(255, 246, 246, 0.72);
+      --card-bg: #ffffff;
+      --card-gray: #f4f5f7;
+      --text-main: #23191e;
+      --text-muted: #6c5e64;
+      --text-soft: #96878d;
+      --border-subtle: rgba(179, 27, 27, 0.11);
+      --border-gray: rgba(35, 25, 30, 0.09);
+
+      /* Semantic Colors */
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-text: #92400e;
+      --green-bg: #ecfdf5;
+      --green-border: #6ee7b7;
+      --green-text: #065f46;
+
+      /* Radii & Shadows */
+      --radius-shell: 28px;
+      --radius-card: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --shadow-shell: 0 24px 64px rgba(125, 17, 17, 0.12), 0 4px 18px rgba(35, 25, 30, 0.04);
+      --shadow-card: 0 10px 28px rgba(35, 25, 30, 0.05);
+      --shadow-btn: 0 8px 20px rgba(179, 27, 27, 0.25);
+
+      --font-main: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-main);
+      color: var(--text-main);
+      background-color: var(--bg-canvas);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Bookavy-inspired soft ambient gradient orbs in Cornell reddish tones */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(135deg, #fff6f5 0%, #f9ebeb 48%, #f6e7ec 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.72;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 480px;
+      height: 480px;
+      top: -120px;
+      left: -100px;
+      background: radial-gradient(circle, rgba(226, 92, 74, 0.42), rgba(244, 158, 134, 0.18));
+    }
+
+    .orb-2 {
+      width: 520px;
+      height: 520px;
+      bottom: -160px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(179, 27, 27, 0.28), rgba(217, 56, 58, 0.12));
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 340px;
+      height: 340px;
+      top: 32%;
+      right: 12%;
+      background: radial-gradient(circle, rgba(243, 178, 158, 0.45), rgba(255, 224, 218, 0.15));
+      animation-delay: -11s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -18px) scale(1.06); }
+    }
+
+    /* Main Centered Frosted Glass App Shell */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1180px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      border-radius: var(--radius-shell);
+      box-shadow: var(--shadow-shell);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      min-height: 760px;
+    }
+
+    /* Left Sidebar (Bookavy-inspired) */
+    .sidebar {
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border-subtle);
+      padding: 28px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 6px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cornell-dark), var(--cornell-bright));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(179, 27, 27, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .cohort-card {
+      margin-top: 22px;
+      padding: 16px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(179, 27, 27, 0.09);
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(179, 27, 27, 0.05);
+    }
+
+    .cohort-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      background: linear-gradient(135deg, #fce3e3, #f6c2c2);
+      border: 2px solid #fff;
+      box-shadow: 0 4px 12px rgba(179, 27, 27, 0.14);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--cornell-red);
+      letter-spacing: 0.03em;
+    }
+
+    .cohort-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cohort-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 20px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 13px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .nav-item:hover {
+      background: rgba(179, 27, 27, 0.06);
+      color: var(--cornell-red);
+    }
+
+    .nav-item.active {
+      background: #ffffff;
+      color: var(--cornell-red);
+      box-shadow: 0 6px 16px rgba(179, 27, 27, 0.1);
+      border: 1px solid rgba(179, 27, 27, 0.12);
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .api-pill-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.78);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .api-pill-btn:hover {
+      border-color: var(--cornell-red);
+      background: #fff;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      flex-shrink: 0;
+    }
+
+    .status-dot.connected {
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    .rules-link-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px 8px;
+      text-align: left;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 8px;
+    }
+
+    .rules-link-btn:hover {
+      color: var(--cornell-red);
+      background: rgba(179, 27, 27, 0.05);
+    }
+
+    /* Main Workspace Column */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: rgba(255, 255, 255, 0.48);
+    }
+
+    /* Cornell Red Gradient Header */
+    .hero-header {
+      margin: 20px 24px 0;
+      padding: 22px 26px;
+      border-radius: 22px;
+      background: linear-gradient(125deg, #7f1010 0%, #b31b1b 52%, #dc3e40 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 12px 28px rgba(179, 27, 27, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -60px;
+      top: -90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .hero-subtitle {
+      margin-top: 5px;
+      font-size: 0.87rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    .hero-badge-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s ease;
+    }
+
+    .hero-badge-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    /* Pill Tabs Bar (visible across all sizes for instant tab switching) */
+    .tabs-bar-wrap {
+      padding: 16px 24px 0;
+    }
+
+    .tabs-bar {
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      background: rgba(246, 234, 234, 0.88);
+      border: 1px solid var(--border-subtle);
+      width: 100%;
+      max-width: 540px;
+    }
+
+    .tab-pill {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .tab-pill:hover {
+      color: var(--cornell-red);
+    }
+
+    .tab-pill.active {
+      background: #ffffff;
+      color: var(--cornell-red);
+      box-shadow: 0 4px 12px rgba(179, 27, 27, 0.12);
+    }
+
+    /* Main Content Area */
+    .tab-content-area {
+      flex: 1;
+      padding: 20px 24px 24px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: tabSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes tabSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Shared Card & Form Styles */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      padding: 22px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .example-chip {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--cornell-rose);
+      color: var(--cornell-red);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .example-chip:hover {
+      background: var(--cornell-blush);
+      transform: translateY(-1px);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.91rem;
+      color: var(--text-main);
+      background: #fcfafb;
+      border: 1.5px solid rgba(35, 25, 30, 0.11);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      outline: none;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 94px;
+      line-height: 1.5;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      background: #ffffff;
+      border-color: var(--cornell-red);
+      box-shadow: 0 0 0 4px rgba(179, 27, 27, 0.1);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--cornell-dark), var(--cornell-red) 55%, var(--cornell-bright));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(179, 27, 27, 0.32);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-subtle);
+      background: #ffffff;
+      color: var(--cornell-red);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--cornell-rose);
+      border-color: var(--cornell-red);
+    }
+
+    .actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .privacy-note {
+      font-size: 0.74rem;
+      color: var(--text-soft);
+    }
+
+    /* Friendly Loading State */
+    .loading-card {
+      margin-top: 18px;
+      padding: 26px 20px;
+      border-radius: var(--radius-card);
+      background: linear-gradient(135deg, rgba(255, 245, 245, 0.95), rgba(255, 255, 255, 0.98));
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .loader-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .loader-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cornell-red);
+      animation: bounceDot 1.1s infinite ease-in-out both;
+    }
+
+    .loader-dots span:nth-child(2) { animation-delay: 0.16s; background: var(--cornell-bright); }
+    .loader-dots span:nth-child(3) { animation-delay: 0.32s; background: #e87a70; }
+
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.45; }
+      40% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .loading-msg {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cornell-red);
+    }
+
+    /* Error / Alert Boxes */
+    .alert-box {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .alert-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .alert-yellow {
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      color: var(--amber-text);
+      margin-top: 16px;
+    }
+
+    /* TAB 1: Bullet Glow-Up Output */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .before-card {
+      background: var(--card-gray);
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .after-card {
+      background: linear-gradient(160deg, #fff6f6 0%, #ffffff 55%, #fff1f1 100%);
+      border: 1.5px solid rgba(179, 27, 27, 0.25);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(179, 27, 27, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-gray {
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .badge-red {
+      background: var(--cornell-blush);
+      color: var(--cornell-red);
+    }
+
+    .score-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(35, 25, 30, 0.09);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fill-gray { background: #6b7280; }
+    .fill-red { background: linear-gradient(90deg, var(--cornell-red), var(--cornell-bright)); }
+
+    .bullet-preview {
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.91rem;
+      line-height: 1.55;
+      border: 1px solid rgba(35, 25, 30, 0.06);
+    }
+
+    .after-version {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid rgba(179, 27, 27, 0.14);
+    }
+
+    .version-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--cornell-red);
+      margin-bottom: 6px;
+    }
+
+    .mini-copy-btn {
+      border: none;
+      background: var(--cornell-rose);
+      color: var(--cornell-red);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-copy-btn:hover {
+      background: var(--cornell-blush);
+    }
+
+    .metric-highlight {
+      color: var(--cornell-red);
+      background: rgba(179, 27, 27, 0.09);
+      padding: 1px 5px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .critique-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* TAB 2: Mock Interview */
+    .mode-toggle {
+      display: inline-flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-subtle);
+      background: #fcfafb;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--cornell-rose);
+      border-color: var(--cornell-red);
+      color: var(--cornell-red);
+    }
+
+    .interview-progress {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .progress-steps {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+      max-width: 240px;
+    }
+
+    .step-bar {
+      flex: 1;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(179, 27, 27, 0.12);
+      transition: background 0.3s ease;
+    }
+
+    .step-bar.done {
+      background: var(--cornell-red);
+    }
+
+    .step-bar.current {
+      background: var(--cornell-bright);
+    }
+
+    .question-card {
+      background: linear-gradient(150deg, #fff6f6 0%, #ffffff 100%);
+      border: 1.5px solid rgba(179, 27, 27, 0.18);
+      border-radius: var(--radius-card);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--text-main);
+      margin-top: 8px;
+    }
+
+    .feedback-panel {
+      margin-top: 18px;
+      background: #ffffff;
+      border: 1.5px solid rgba(179, 27, 27, 0.16);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .star-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    .star-item {
+      background: #faf8f9;
+      border-radius: 14px;
+      padding: 11px 12px;
+      border: 1px solid rgba(35, 25, 30, 0.06);
+    }
+
+    .star-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.77rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .star-bar-track {
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(179, 27, 27, 0.11);
+      overflow: hidden;
+    }
+
+    .star-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--cornell-red), var(--cornell-bright));
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .feedback-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .fb-box {
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      line-height: 1.48;
+    }
+
+    .fb-strong {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green-text);
+    }
+
+    .fb-tip {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .score-pill-lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--cornell-rose);
+      color: var(--cornell-red);
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    /* TAB 3: Pitch Builder */
+    .pitch-results {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .pitch-card {
+      background: #ffffff;
+      border-radius: var(--radius-card);
+      border: 1.5px solid rgba(179, 27, 27, 0.16);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .pitch-body {
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--text-main);
+      background: #fcf9f9;
+      border-radius: 14px;
+      padding: 15px;
+      border: 1px solid rgba(179, 27, 27, 0.08);
+    }
+
+    .practice-studio {
+      margin-top: 16px;
+      padding: 20px;
+      border-radius: var(--radius-card);
+      background: linear-gradient(135deg, #fff4f4 0%, #ffffff 100%);
+      border: 1.5px solid rgba(179, 27, 27, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+    }
+
+    .ring-svg {
+      transform: rotate(-90deg);
+      width: 96px;
+      height: 96px;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(179, 27, 27, 0.12);
+      stroke-width: 8;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--cornell-red);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-dasharray: 251.2;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.25s linear;
+    }
+
+    .ring-label {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--cornell-red);
+    }
+
+    /* Footer */
+    .app-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(255, 250, 250, 0.65);
+    }
+
+    .footer-text {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .feedback-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      color: var(--cornell-red);
+      text-decoration: none;
+      font-size: 0.77rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+
+    .feedback-btn:hover {
+      background: var(--cornell-rose);
+      border-color: var(--cornell-red);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 16, 18, 0.42);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 470px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(35, 16, 18, 0.24);
+      border: 1px solid var(--border-subtle);
+      animation: tabSlideIn 0.22s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .close-btn {
+      border: none;
+      background: var(--card-gray);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .rules-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .rules-list li {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fcf8f8;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Mobile & Tablet Responsiveness */
+    @media (max-width: 920px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .hero-header {
+        margin: 16px 16px 0;
+        padding: 18px 20px;
+      }
+
+      .tabs-bar-wrap {
+        padding: 14px 16px 0;
+      }
+
+      .tabs-bar {
+        max-width: none;
+      }
+
+      .tab-content-area {
+        padding: 16px;
+      }
+
+      .comparison-grid,
+      .pitch-results,
+      .feedback-split {
+        grid-template-columns: 1fr;
+      }
+
+      .star-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page-wrapper {
+        padding: 10px;
+      }
+
+      .app-shell {
+        border-radius: 22px;
+      }
+
+      .hero-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-title {
+        font-size: 1.35rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tab-pill {
+        font-size: 0.77rem;
+        padding: 8px 8px;
+      }
+
+      .app-footer {
+        padding: 14px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Warm Cornell-themed Ambient Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="page-wrapper">
+    <div class="app-shell">
+      <!-- Bookavy-inspired Left Sidebar -->
+      <aside class="sidebar">
+        <div>
+          <div class="brand-row">
+            <div class="brand-logo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.5L19.5 10l-5.6 1.5L12 17l-1.9-5.5L4.5 10l5.6-1.5L12 3z"/>
+                <path d="M5 19h14"/>
+              </svg>
+            </div>
+            <span class="brand-name">Recruit Ready</span>
+          </div>
+
+          <div class="cohort-card">
+            <div class="cohort-avatar">N×D</div>
+            <div class="cohort-title">NSBE × DCC</div>
+            <div class="cohort-sub">Cornell Career Pilot</div>
+          </div>
+
+          <nav class="sidebar-nav" aria-label="Career coach tools">
+            <button class="nav-item active" data-tab="bullet">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              Bullet Glow-Up
+            </button>
+
+            <button class="nav-item" data-tab="interview">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              Mock Interview
+            </button>
+
+            <button class="nav-item" data-tab="pitch">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+              Pitch Builder
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <button class="api-pill-btn" id="openApiModalSide">
+            <span style="display:flex;align-items:center;gap:8px;">
+              <span class="status-dot" id="sideStatusDot"></span>
+              <span id="sideApiLabel">Connect Gemini Key</span>
+            </span>
+            <span>⚙</span>
+          </button>
+
+          <button class="rules-link-btn" id="openRulesModal">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            AI Coaching Guardrails
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="workspace">
+        <!-- Cornell Red Gradient Header -->
+        <header class="hero-header">
+          <div>
+            <h1 class="hero-title">Recruit Ready</h1>
+            <p class="hero-subtitle">Your AI career coach · NSBE x DCC x Gemini Campus Club at Cornell</p>
+          </div>
+          <div class="hero-actions">
+            <button class="hero-badge-btn" id="openApiModalTop">
+              <span class="status-dot" id="topStatusDot"></span>
+              <span id="topApiLabel">Gemini API Key</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Three Tabs Bar -->
+        <div class="tabs-bar-wrap">
+          <div class="tabs-bar" role="tablist" aria-label="Recruit Ready Sections">
+            <button class="tab-pill active" role="tab" aria-selected="true" data-tab="bullet">Bullet Glow-Up</button>
+            <button class="tab-pill" role="tab" aria-selected="false" data-tab="interview">Mock Interview</button>
+            <button class="tab-pill" role="tab" aria-selected="false" data-tab="pitch">Pitch Builder</button>
+          </div>
+        </div>
+
+        <!-- Tab Panels -->
+        <main class="tab-content-area">
+          <!-- ==================== TAB 1: BULLET GLOW-UP ==================== -->
+          <section class="tab-panel active" id="panel-bullet" role="tabpanel">
+            <div class="card">
+              <div class="section-heading">
+                <div>
+                  <h2 class="section-title">Resume Bullet Glow-Up</h2>
+                  <p class="section-desc">Paste one resume bullet. Gemini rewrites it with crisp action verbs and honest impact — zero invented numbers.</p>
+                </div>
+              </div>
+
+              <div class="chip-row">
+                <button type="button" class="example-chip" data-role="Software Engineering" data-bullet="Worked on a React dashboard for our campus club website so members could check event times faster.">
+                  Try SWE example
+                </button>
+                <button type="button" class="example-chip" data-role="Product Design/UX" data-bullet="Redesigned the checkout flow for a class mobile app project after talking to students.">
+                  Try Design/UX example
+                </button>
+                <button type="button" class="example-chip" data-role="Consulting" data-bullet="Helped a local Ithaca cafe analyze their social media and presented recommendations to the owner.">
+                  Try Consulting example
+                </button>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="bulletInput">Your resume bullet</label>
+                  <textarea id="bulletInput" placeholder="e.g., Helped build a prototype sensor for my engineering project team and presented our findings at the end of the semester."></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="bulletRole">Target role</label>
+                  <select id="bulletRole">
+                    <option value="Software Engineering">Software Engineering</option>
+                    <option value="Hardware/Mechanical Engineering">Hardware/Mechanical Engineering</option>
+                    <option value="Product Design/UX">Product Design/UX</option>
+                    <option value="Consulting">Consulting</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="actions-row">
+                <span class="privacy-note">Tip: Never enter SSNs, student IDs, or private addresses.</span>
+                <button type="button" class="btn-primary" id="glowUpBtn">
+                  <span>✨</span> Glow it up
+                </button>
+              </div>
+
+              <div id="bulletAlert"></div>
+            </div>
+
+            <div id="bulletLoading" class="loading-card" style="display:none;">
+              <div class="loader-dots"><span></span><span></span><span></span></div>
+              <div class="loading-msg" id="bulletLoadingMsg">Sharpening your action verbs...</div>
+            </div>
+
+            <div id="bulletResults" style="display:none;">
+              <div class="comparison-grid">
+                <!-- Before Card -->
+                <div class="before-card">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span class="card-badge badge-gray">Before</span>
+                    <span style="font-size:0.78rem;color:var(--text-muted);font-weight:700;" id="beforeRoleBadge"></span>
+                  </div>
+
+                  <div>
+                    <div class="score-header">
+                      <span>Strength score</span>
+                      <span id="beforeScoreLabel">0 / 10</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill fill-gray" id="beforeScoreBar"></div>
+                    </div>
+                  </div>
+
+                  <div class="bullet-preview" id="beforeBulletText"></div>
+                  <p class="critique-note" id="beforeCritique"></p>
+                </div>
+
+                <!-- After Card -->
+                <div class="after-card">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span class="card-badge badge-red">After · Glow-Up</span>
+                    <span style="font-size:0.75rem;color:var(--cornell-red);font-weight:700;">Action + What + Result</span>
+                  </div>
+
+                  <div>
+                    <div class="score-header">
+                      <span>Strength score</span>
+                      <span id="afterScoreLabel" style="color:var(--cornell-red);">0 / 10</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill fill-red" id="afterScoreBar"></div>
+                    </div>
+                  </div>
+
+                  <div class="after-version">
+                    <div class="version-label">
+                      <span>Concise Version</span>
+                      <button type="button" class="mini-copy-btn" id="copyConciseBtn">Copy</button>
+                    </div>
+                    <div id="conciseVersionHtml" style="font-size:0.91rem;line-height:1.55;"></div>
+                  </div>
+
+                  <div class="after-version">
+                    <div class="version-label">
+                      <span>Detailed Version</span>
+                      <button type="button" class="mini-copy-btn" id="copyDetailedBtn">Copy</button>
+                    </div>
+                    <div id="detailedVersionHtml" style="font-size:0.91rem;line-height:1.55;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="metricTipBox" class="alert-box alert-yellow" style="display:none;">
+                <span style="font-size:1.1rem;">💡</span>
+                <div>
+                  <strong>Missing a measurable number?</strong>
+                  <div id="metricQuestionText" style="margin-top:3px;"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== TAB 2: MOCK INTERVIEW ==================== -->
+          <section class="tab-panel" id="panel-interview" role="tabpanel">
+            <div class="card" id="interviewSetupCard">
+              <div class="section-heading">
+                <div>
+                  <h2 class="section-title">Mock Interview Coach</h2>
+                  <p class="section-desc">Practice 4 realistic questions one at a time with instant STAR scoring and honest, actionable tips.</p>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Interview style</label>
+                  <div class="mode-toggle" id="interviewTypeToggle">
+                    <button type="button" class="mode-btn active" data-mode="Behavioral">Behavioral</button>
+                    <button type="button" class="mode-btn" data-mode="Consulting case (short)">Consulting case (short)</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="interviewRole">Target role</label>
+                  <select id="interviewRole">
+                    <option value="Software Engineering">Software Engineering</option>
+                    <option value="Hardware/Mechanical Engineering">Hardware/Mechanical Engineering</option>
+                    <option value="Product Design/UX">Product Design/UX</option>
+                    <option value="Consulting">Consulting</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="actions-row">
+                <span class="privacy-note">4-question session · Tailored to Cornell internship recruiting</span>
+                <button type="button" class="btn-primary" id="startInterviewBtn">
+                  Start 4-Question Mock
+                </button>
+              </div>
+              <div id="interviewSetupAlert"></div>
+            </div>
+
+            <div id="interviewLoading" class="loading-card" style="display:none;">
+              <div class="loader-dots"><span></span><span></span><span></span></div>
+              <div class="loading-msg" id="interviewLoadingMsg">Preparing your interview question...</div>
+            </div>
+
+            <!-- Active Question View -->
+            <div id="interviewActiveArea" style="display:none;margin-top:16px;">
+              <div class="interview-progress">
+                <span style="font-size:0.86rem;font-weight:800;color:var(--cornell-red);" id="questionCounterText">Question 1 of 4</span>
+                <div class="progress-steps" id="progressSteps">
+                  <div class="step-bar current"></div>
+                  <div class="step-bar"></div>
+                  <div class="step-bar"></div>
+                  <div class="step-bar"></div>
+                </div>
+                <button type="button" class="btn-secondary" id="resetInterviewEarlyBtn" style="padding:6px 12px;font-size:0.76rem;">Restart</button>
+              </div>
+
+              <div class="question-card">
+                <span class="card-badge badge-red" id="activeQuestionBadge">Behavioral · Software Engineering</span>
+                <div class="question-text" id="activeQuestionText"></div>
+              </div>
+
+              <div class="card">
+                <div class="form-group">
+                  <label for="interviewAnswerInput">Your answer</label>
+                  <textarea id="interviewAnswerInput" style="min-height:130px;" placeholder="Walk through the Situation, Task, Action, and Result (or structure your short case response)..."></textarea>
+                </div>
+
+                <div class="actions-row">
+                  <span class="privacy-note" id="answerHelperText">Aim for clear specifics on what <em>you</em> did and the outcome.</span>
+                  <button type="button" class="btn-primary" id="submitAnswerBtn">Submit answer</button>
+                </div>
+                <div id="interviewAnswerAlert"></div>
+              </div>
+
+              <!-- Per-Answer Feedback -->
+              <div id="answerFeedbackCard" class="feedback-panel" style="display:none;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                  <h3 style="font-size:1rem;font-weight:800;">Answer Breakdown</h3>
+                  <span class="score-pill-lg" id="answerOverallScore">0 / 5</span>
+                </div>
+
+                <div class="star-grid">
+                  <div class="star-item">
+                    <div class="star-top"><span>Situation</span><span id="starSVal">0/5</span></div>
+                    <div class="star-bar-track"><div class="star-bar-fill" id="starSBar"></div></div>
+                  </div>
+                  <div class="star-item">
+                    <div class="star-top"><span>Task</span><span id="starTVal">0/5</span></div>
+                    <div class="star-bar-track"><div class="star-bar-fill" id="starTBar"></div></div>
+                  </div>
+                  <div class="star-item">
+                    <div class="star-top"><span>Action</span><span id="starAVal">0/5</span></div>
+                    <div class="star-bar-track"><div class="star-bar-fill" id="starABar"></div></div>
+                  </div>
+                  <div class="star-item">
+                    <div class="star-top"><span>Result</span><span id="starRVal">0/5</span></div>
+                    <div class="star-bar-track"><div class="star-bar-fill" id="starRBar"></div></div>
+                  </div>
+                </div>
+
+                <div class="feedback-split">
+                  <div class="fb-box fb-strong">
+                    <strong>✓ What was strong</strong>
+                    <div id="fbStrongText" style="margin-top:4px;"></div>
+                  </div>
+                  <div class="fb-box fb-tip">
+                    <strong>→ Specific tip to improve</strong>
+                    <div id="fbTipText" style="margin-top:4px;"></div>
+                  </div>
+                </div>
+
+                <div class="actions-row" style="justify-content:flex-end;">
+                  <button type="button" class="btn-primary" id="nextQuestionBtn">Next Question →</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Final 4-Question Summary Card -->
+            <div id="interviewSummaryCard" class="card" style="display:none;margin-top:16px;border-color:rgba(179,27,27,0.24);">
+              <div class="section-heading">
+                <div>
+                  <span class="card-badge badge-red">Session Complete · 4 of 4</span>
+                  <h2 class="section-title" style="margin-top:8px;">Mock Interview Summary</h2>
+                </div>
+                <span class="score-pill-lg" id="summaryOverallScore">0.0 / 5</span>
+              </div>
+
+              <div class="star-grid" id="summaryStarAverages">
+                <div class="star-item">
+                  <div class="star-top"><span>Avg Situation</span><span id="avgSVal">0/5</span></div>
+                  <div class="star-bar-track"><div class="star-bar-fill" id="avgSBar"></div></div>
+                </div>
+                <div class="star-item">
+                  <div class="star-top"><span>Avg Task</span><span id="avgTVal">0/5</span></div>
+                  <div class="star-bar-track"><div class="star-bar-fill" id="avgTBar"></div></div>
+                </div>
+                <div class="star-item">
+                  <div class="star-top"><span>Avg Action</span><span id="avgAVal">0/5</span></div>
+                  <div class="star-bar-track"><div class="star-bar-fill" id="avgABar"></div></div>
+                </div>
+                <div class="star-item">
+                  <div class="star-top"><span>Avg Result</span><span id="avgRVal">0/5</span></div>
+                  <div class="star-bar-track"><div class="star-bar-fill" id="avgRBar"></div></div>
+                </div>
+              </div>
+
+              <div class="feedback-split">
+                <div class="fb-box fb-strong">
+                  <strong>★ Top strength</strong>
+                  <div id="summaryTopStrength" style="margin-top:4px;"></div>
+                </div>
+                <div class="fb-box fb-tip">
+                  <strong>🎯 Top thing to practice</strong>
+                  <div id="summaryTopPractice" style="margin-top:4px;"></div>
+                </div>
+              </div>
+
+              <div class="actions-row" style="justify-content:flex-end;">
+                <button type="button" class="btn-primary" id="tryAgainBtn">Try again</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== TAB 3: PITCH BUILDER ==================== -->
+          <section class="tab-panel" id="panel-pitch" role="tabpanel">
+            <div class="card">
+              <div class="section-heading">
+                <div>
+                  <h2 class="section-title">Elevator Pitch Builder</h2>
+                  <p class="section-desc">Create a natural 30-second intro and a snappy 15-second career fair line grounded only in your real story.</p>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="pitchName">Name</label>
+                  <input type="text" id="pitchName" placeholder="e.g., Maya Brooks" />
+                </div>
+
+                <div class="form-group">
+                  <label for="pitchYear">Year</label>
+                  <select id="pitchYear">
+                    <option value="Freshman">Freshman</option>
+                    <option value="Sophomore" selected>Sophomore</option>
+                    <option value="Junior">Junior</option>
+                    <option value="Senior">Senior</option>
+                    <option value="Master's / M.Eng">Master's / M.Eng</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="pitchMajor">Major</label>
+                  <input type="text" id="pitchMajor" placeholder="e.g., Computer Science & Design" />
+                </div>
+
+                <div class="form-group">
+                  <label for="pitchTarget">Target company or role</label>
+                  <input type="text" id="pitchTarget" placeholder="e.g., Product Design Intern at Figma" />
+                </div>
+
+                <div class="form-group full">
+                  <label for="pitchProject">One project or experience you're proud of</label>
+                  <textarea id="pitchProject" placeholder="e.g., Led user research and prototyping in DCC for a local nonprofit's volunteer scheduling tool, cutting signup confusion during our student usability tests."></textarea>
+                </div>
+              </div>
+
+              <div class="actions-row">
+                <span class="privacy-note">Sounds conversational out loud — never robotic.</span>
+                <button type="button" class="btn-primary" id="buildPitchBtn">Build my pitch</button>
+              </div>
+              <div id="pitchAlert"></div>
+            </div>
+
+            <div id="pitchLoading" class="loading-card" style="display:none;">
+              <div class="loader-dots"><span></span><span></span><span></span></div>
+              <div class="loading-msg" id="pitchLoadingMsg">Crafting your 30-second & 15-second pitches...</div>
+            </div>
+
+            <div id="pitchResultsWrap" style="display:none;">
+              <div class="pitch-results">
+                <!-- 30-second Pitch -->
+                <div class="pitch-card">
+                  <div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+                      <span class="card-badge badge-red">30-Second Pitch</span>
+                      <span style="font-size:0.76rem;color:var(--text-muted);font-weight:700;" id="pitch30WordCount">~75 words</span>
+                    </div>
+                    <div class="pitch-body" id="pitch30Text"></div>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn-primary" id="practiceBtn" style="padding:9px 16px;font-size:0.83rem;">
+                      ▶ Practice (30s)
+                    </button>
+                    <button type="button" class="btn-secondary" id="copyPitch30Btn">Copy</button>
+                  </div>
+                </div>
+
+                <!-- 15-second Pitch -->
+                <div class="pitch-card">
+                  <div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+                      <span class="card-badge badge-gray">15-Second Career Fair Line</span>
+                      <span style="font-size:0.76rem;color:var(--text-muted);font-weight:700;" id="pitch15WordCount">~35 words</span>
+                    </div>
+                    <div class="pitch-body" id="pitch15Text"></div>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <button type="button" class="btn-secondary" id="copyPitch15Btn">Copy</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 30-Second Practice Timer Studio -->
+              <div class="practice-studio" id="practiceStudio" style="display:none;">
+                <div style="display:flex;align-items:center;gap:18px;">
+                  <div class="ring-wrap">
+                    <svg class="ring-svg" viewBox="0 0 96 96">
+                      <circle class="ring-bg" cx="48" cy="48" r="40"></circle>
+                      <circle class="ring-progress" id="timerRing" cx="48" cy="48" r="40"></circle>
+                    </svg>
+                    <div class="ring-label" id="timerDisplay">30s</div>
+                  </div>
+                  <div>
+                    <div style="font-weight:800;font-size:0.98rem;color:var(--text-main);" id="timerStatusTitle">Read your 30-second pitch out loud</div>
+                    <div style="font-size:0.82rem;color:var(--text-muted);margin-top:3px;" id="timerStatusSub">Pace yourself naturally — pause briefly after your intro hook.</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn-primary" id="timerToggleBtn" style="padding:9px 16px;font-size:0.83rem;">Pause</button>
+                  <button type="button" class="btn-secondary" id="timerResetBtn">Reset</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+          <span class="footer-text">Built by the Gemini Campus Club at Cornell with Google AI Studio · Pilot with NSBE &amp; DCC</span>
+          <!-- Replace the placeholder URL below with your Google Form / Typeform link -->
+          <a
+            href="https://forms.gle/REPLACE_WITH_YOUR_FEEDBACK_FORM_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="feedback-btn"
+          >
+            Give feedback ↗
+          </a>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gemini API Key Settings Modal -->
+  <div class="modal-backdrop" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="apiModalTitle" style="font-size:1.1rem;font-weight:800;">Connect Gemini API</h3>
+        <button type="button" class="close-btn" id="closeApiModal" aria-label="Close modal">×</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--text-muted);line-height:1.5;">
+        Recruit Ready runs Gemini directly in your browser. Paste a Gemini API key from
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--cornell-red);font-weight:700;">Google AI Studio</a>.
+        Your key is stored only in this browser's local storage.
+      </p>
+
+      <div class="form-group" style="margin-top:14px;">
+        <label for="apiKeyInput">Gemini API Key</label>
+        <input type="password" id="apiKeyInput" placeholder="AIza..." autocomplete="off" />
+      </div>
+
+      <div class="form-group" style="margin-top:12px;">
+        <label for="modelSelect">Gemini Model</label>
+        <select id="modelSelect">
+          <option value="gemini-4-hydrogen">gemini-4-hydrogen (Recommended)</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+        </select>
+      </div>
+
+      <div class="actions-row" style="margin-top:18px;">
+        <button type="button" class="btn-secondary" id="clearApiKeyBtn">Clear key</button>
+        <button type="button" class="btn-primary" id="saveApiKeyBtn">Save &amp; Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Coaching Guardrails Modal -->
+  <div class="modal-backdrop" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="rulesModalTitle" style="font-size:1.1rem;font-weight:800;">AI Coaching Guardrails</h3>
+        <button type="button" class="close-btn" id="closeRulesModal" aria-label="Close modal">×</button>
+      </div>
+      <ul class="rules-list">
+        <li><strong>Encouraging &amp; honest:</strong> Feedback highlights real strengths while calling out vague phrasing or missing STAR elements clearly.</li>
+        <li><strong>Short &amp; scannable:</strong> Built for busy Cornell students between classes and career fair prep.</li>
+        <li><strong>Zero fabrication:</strong> Gemini will never invent metrics, companies, or experience — only sharpen what you actually did.</li>
+        <li><strong>Privacy first:</strong> Do not enter student IDs, SSNs, or home addresses.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       OPTIONAL PILOT KEY:
+       For an in-person NSBE x DCC workshop or hosted demo, you can
+       temporarily set a restricted key here; otherwise students enter
+       their own Google AI Studio key in the UI.
+    ============================================================ */
+    const DEFAULT_GEMINI_API_KEY = "";
+    const STORAGE_KEY = "recruit_ready_gemini_key";
+    const MODEL_STORAGE_KEY = "recruit_ready_gemini_model";
+    const FALLBACK_MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"];
+
+    /* ==================== STATE ==================== */
+    let activeTab = "bullet";
+    let interviewMode = "Behavioral";
+    let interviewRole = "Software Engineering";
+    let interviewHistory = []; // [{ question, answer, evaluation }]
+    let currentQuestion = "";
+    let currentQuestionIndex = 0; // 0..3
+
+    let timerSeconds = 30;
+    let timerInterval = null;
+    let timerRunning = false;
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 40; // 251.327
+
+    let latestBulletData = { concisePlain: "", detailedPlain: "" };
+    let latestPitches = { pitch30: "", pitch15: "" };
+
+    /* ==================== UTILITIES ==================== */
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function containsSensitiveInfo(text) {
+      const ssnPattern = /\b\d{3}-\d{2}-\d{4}\b/;
+      const idPattern = /\b(ssn|social security|student id|cornell id)\s*[:#]?\s*\d{5,}/i;
+      return ssnPattern.test(text) || idPattern.test(text);
+    }
+
+    function showAlert(containerId, message, type = "error") {
+      const box = $(containerId);
+      if (!message) {
+        box.innerHTML = "";
+        return;
+      }
+      const cls = type === "yellow" ? "alert-box alert-yellow" : "alert-box alert-error";
+      box.innerHTML = `<div class="${cls}"><span>${type === "yellow" ? "⚠️" : "❗"}</span><div>${escapeHtml(message)}</div></div>`;
+    }
+
+    function copyText(text, btnEl, originalLabel = "Copy") {
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        btnEl.textContent = "Copied!";
+        setTimeout(() => {
+          btnEl.textContent = originalLabel;
+        }, 1600);
+      });
+    }
+
+    /* ==================== TAB SWITCHING ==================== */
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll(".tab-pill, .nav-item").forEach((el) => {
+        const isMatch = el.dataset.tab === tabName;
+        el.classList.toggle("active", isMatch);
+        if (el.hasAttribute("aria-selected")) {
+          el.setAttribute("aria-selected", String(isMatch));
+        }
+      });
+
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `panel-${tabName}`);
+      });
+    }
+
+    document.querySelectorAll(".tab-pill, .nav-item").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    /* ==================== API KEY MANAGEMENT ==================== */
+    function getApiKey() {
+      return (localStorage.getItem(STORAGE_KEY) || DEFAULT_GEMINI_API_KEY || "").trim();
+    }
+
+    function getSelectedModel() {
+      return localStorage.getItem(MODEL_STORAGE_KEY) || "gemini-4-hydrogen";
+    }
+
+    function refreshApiStatusUI() {
+      const hasKey = Boolean(getApiKey());
+      const model = getSelectedModel();
+      ["sideStatusDot", "topStatusDot"].forEach((id) => {
+        $(id).classList.toggle("connected", hasKey);
+      });
+      $("sideApiLabel").textContent = hasKey ? `Connected · ${model.replace("gemini-", "G")}` : "Connect Gemini Key";
+      $("topApiLabel").textContent = hasKey ? "API Connected" : "Add API Key";
+    }
+
+    function openApiModal() {
+      $("apiKeyInput").value = getApiKey();
+      $("modelSelect").value = getSelectedModel();
+      $("apiModal").classList.add("open");
+    }
+
+    $("openApiModalSide").addEventListener("click", openApiModal);
+    $("openApiModalTop").addEventListener("click", openApiModal);
+    $("closeApiModal").addEventListener("click", () => $("apiModal").classList.remove("open"));
+    $("saveApiKeyBtn").addEventListener("click", () => {
+      const key = $("apiKeyInput").value.trim();
+      const model = $("modelSelect").value;
+      if (key) localStorage.setItem(STORAGE_KEY, key);
+      else localStorage.removeItem(STORAGE_KEY);
+      localStorage.setItem(MODEL_STORAGE_KEY, model);
+      refreshApiStatusUI();
+      $("apiModal").classList.remove("open");
+    });
+
+    $("clearApiKeyBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      $("apiKeyInput").value = "";
+      refreshApiStatusUI();
+    });
+
+    $("openRulesModal").addEventListener("click", () => $("rulesModal").classList.add("open"));
+    $("closeRulesModal").addEventListener("click", () => $("rulesModal").classList.remove("open"));
+
+    [ $("apiModal"), $("rulesModal") ].forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    /* ==================== GEMINI API CLIENT ==================== */
+    const GLOBAL_COACHING_RULES = `
+You are "Recruit Ready", an AI career coach for Cornell University students in NSBE (National Society of Black Engineers) and DCC (Design Consulting at Cornell) recruiting for engineering, product design/UX, and consulting internships.
+STRICT RULES:
+1. Be encouraging but honest; point out weak spots clearly.
+2. Keep feedback short, punchy, and easy to scan.
+3. NEVER fabricate experience, metrics, numbers, tools, or company names. Only refine what the student actually provided.
+4. Do not ask for or echo sensitive personal info (student ID, SSN, address).
+5. Always return valid JSON matching the exact requested schema.
+`.trim();
+
+    async function callGeminiJSON({ systemPrompt, userPrompt }) {
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        openApiModal();
+        throw new Error("Please connect your Gemini API key first to get AI feedback.");
+      }
+
+      const preferred = getSelectedModel();
+      const modelsToTry = [preferred, ...FALLBACK_MODELS.filter((m) => m !== preferred)];
+      let lastError = null;
+
+      for (const model of modelsToTry) {
+        for (const useThinkingLow of [true, false]) {
+          try {
+            const generationConfig = {
+              responseMimeType: "application/json"
+            };
+            if (useThinkingLow && (model.includes("gemini-4") || model.includes("3.8"))) {
+              generationConfig.thinkingConfig = { thinkingLevel: "LOW" };
+            }
+
+            const res = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "x-goog-api-key": apiKey
+                },
+                body: JSON.stringify({
+                  systemInstruction: {
+                    parts: [{ text: `${GLOBAL_COACHING_RULES}\n\n${systemPrompt}` }]
+                  },
+                  contents: [
+                    {
+                      role: "user",
+                      parts: [{ text: userPrompt }]
+                    }
+                  ],
+                  generationConfig
+                })
+              }
+            );
+
+            if (!res.ok) {
+              const errBody = await res.json().catch(() => ({}));
+              const errMsg = errBody?.error?.message || `HTTP ${res.status}`;
+              // Retry without thinkingConfig if 400 mentions thinking
+              if (res.status === 400 && useThinkingLow && /thinking/i.test(errMsg)) {
+                continue;
+              }
+              if (res.status === 401 || res.status === 403) {
+                throw new Error(`API key issue (${errMsg}). Check your Gemini API key in Settings.`);
+              }
+              lastError = new Error(errMsg);
+              break; // move to next fallback model on 404/429/503
+            }
+
+            const data = await res.json();
+            const rawText = data?.candidates?.[0]?.content?.parts
+              ?.map((p) => p.text || "")
+              .join("")
+              .trim();
+
+            if (!rawText) {
+              throw new Error("Gemini returned an empty response. Please try again.");
+            }
+
+            const cleaned = rawText
+              .replace(/^```json\s*/i, "")
+              .replace(/^```\s*/i, "")
+              .replace(/```$/i, "")
+              .trim();
+
+            return JSON.parse(cleaned);
+          } catch (err) {
+            lastError = err;
+            if (/API key issue/i.test(err.message)) throw err;
+            if (!useThinkingLow) break;
+          }
+        }
+      }
+
+      throw lastError || new Error("Unable to reach Gemini right now. Please try again.");
+    }
+
+    /* ==================== TAB 1: BULLET GLOW-UP ==================== */
+    document.querySelectorAll(".example-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        $("bulletInput").value = chip.dataset.bullet;
+        $("bulletRole").value = chip.dataset.role;
+      });
+    });
+
+    function formatBulletParts(parts) {
+      const verb = escapeHtml(parts?.actionVerb || "");
+      const what = escapeHtml(parts?.whatTheyDid || "");
+      const result = escapeHtml(parts?.measurableResult || "");
+      return `<strong>${verb}</strong> ${what}${result ? ` <span class="metric-highlight">${result}</span>` : ""}`;
+    }
+
+    function plainBulletParts(parts) {
+      return [parts?.actionVerb, parts?.whatTheyDid, parts?.measurableResult]
+        .filter(Boolean)
+        .join(" ")
+        .trim();
+    }
+
+    $("glowUpBtn").addEventListener("click", async () => {
+      const bullet = $("bulletInput").value.trim();
+      const role = $("bulletRole").value;
+      showAlert("bulletAlert", "");
+
+      if (bullet.length < 10) {
+        showAlert("bulletAlert", "Please enter a full resume bullet (at least a few words) so Gemini can improve it.");
+        return;
+      }
+      if (containsSensitiveInfo(bullet)) {
+        showAlert("bulletAlert", "Please remove any SSN or student ID numbers before submitting.");
+        return;
+      }
+
+      const messages = [
+        "Analyzing action verbs & impact...",
+        "Checking for measurable metrics...",
+        "Tailoring phrasing for " + role + "..."
+      ];
+      let msgIdx = 0;
+      $("bulletLoadingMsg").textContent = messages[0];
+      const msgTimer = setInterval(() => {
+        msgIdx = (msgIdx + 1) % messages.length;
+        $("bulletLoadingMsg").textContent = messages[msgIdx];
+      }, 1500);
+
+      $("glowUpBtn").disabled = true;
+      $("bulletLoading").style.display = "flex";
+      $("bulletResults").style.display = "none";
+
+      try {
+        const result = await callGeminiJSON({
+          systemPrompt: `
+Evaluate and rewrite ONE resume bullet for a ${role} internship applicant.
+Return JSON with this exact schema:
+{
+  "beforeScore": <integer 1-10>,
+  "afterScore": <integer 1-10>,
+  "honestCritique": "<1-2 concise sentences calling out the main weak spot honestly>",
+  "hasNumber": <boolean: true ONLY if the user's original bullet actually contains a real number/quantity/percentage/timeframe>,
+  "metricFollowUpQuestion": "<if hasNumber is false, a friendly 1-sentence question asking for a concrete number like people, hours, %, or users; empty string if hasNumber is true>",
+  "concise": {
+    "actionVerb": "<strong past-tense or present-tense action verb>",
+    "whatTheyDid": "<concise description of what they built/analyzed/led without inventing facts>",
+    "measurableResult": "<the actual outcome or user-provided metric phrase; NEVER invent numbers>"
+  },
+  "detailed": {
+    "actionVerb": "<strong action verb>",
+    "whatTheyDid": "<richer description including context/tools ONLY if stated by user>",
+    "measurableResult": "<the actual outcome or user-provided metric phrase; NEVER invent numbers>"
+  }
+}
+Important: If the original bullet has NO number, keep afterScore realistic (typically 6-8) and do NOT add fake numbers to measurableResult.`,
+          userPrompt: `Target role: ${role}\nOriginal bullet: "${bullet}"`
+        });
+
+        $("beforeRoleBadge").textContent = role;
+        $("beforeBulletText").textContent = bullet;
+        $("beforeCritique").textContent = result.honestCritique || "";
+
+        const bScore = Math.max(1, Math.min(10, Number(result.beforeScore) || 4));
+        const aScore = Math.max(1, Math.min(10, Number(result.afterScore) || 7));
+
+        $("beforeScoreLabel").textContent = `${bScore} / 10`;
+        $("afterScoreLabel").textContent = `${aScore} / 10`;
+
+        $("conciseVersionHtml").innerHTML = formatBulletParts(result.concise);
+        $("detailedVersionHtml").innerHTML = formatBulletParts(result.detailed);
+
+        latestBulletData.concisePlain = plainBulletParts(result.concise);
+        latestBulletData.detailedPlain = plainBulletParts(result.detailed);
+
+        if (result.hasNumber === false && result.metricFollowUpQuestion) {
+          $("metricQuestionText").textContent = result.metricFollowUpQuestion;
+          $("metricTipBox").style.display = "flex";
+        } else {
+          $("metricTipBox").style.display = "none";
+        }
+
+        $("bulletResults").style.display = "block";
+
+        // Trigger smooth progress bar animations
+        $("beforeScoreBar").style.width = "0%";
+        $("afterScoreBar").style.width = "0%";
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            $("beforeScoreBar").style.width = `${bScore * 10}%`;
+            $("afterScoreBar").style.width = `${aScore * 10}%`;
+          }, 50);
+        });
+      } catch (err) {
+        showAlert("bulletAlert", err.message);
+      } finally {
+        clearInterval(msgTimer);
+        $("bulletLoading").style.display = "none";
+        $("glowUpBtn").disabled = false;
+      }
+    });
+
+    $("copyConciseBtn").addEventListener("click", (e) => copyText(latestBulletData.concisePlain, e.currentTarget, "Copy"));
+    $("copyDetailedBtn").addEventListener("click", (e) => copyText(latestBulletData.detailedPlain, e.currentTarget, "Copy"));
+
+    /* ==================== TAB 2: MOCK INTERVIEW ==================== */
+    document.querySelectorAll("#interviewTypeToggle .mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#interviewTypeToggle .mode-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        interviewMode = btn.dataset.mode;
+      });
+    });
+
+    function updateProgressSteps(activeIdx) {
+      $("questionCounterText").textContent = `Question ${activeIdx + 1} of 4`;
+      const bars = $("progressSteps").querySelectorAll(".step-bar");
+      bars.forEach((bar, i) => {
+        bar.classList.remove("done", "current");
+        if (i < activeIdx) bar.classList.add("done");
+        else if (i === activeIdx) bar.classList.add("current");
+      });
+    }
+
+    async function fetchNextInterviewQuestion() {
+      $("interviewLoadingMsg").textContent = `Generating question ${currentQuestionIndex + 1} of 4...`;
+      $("interviewLoading").style.display = "flex";
+      $("interviewActiveArea").style.display = "none";
+      $("answerFeedbackCard").style.display = "none";
+
+      const priorQuestions = interviewHistory.map((h, i) => `${i + 1}. ${h.question}`).join("\n");
+
+      const data = await callGeminiJSON({
+        systemPrompt: `
+Generate ONE realistic internship interview question (#${currentQuestionIndex + 1} of 4) for a Cornell college student.
+Mode: "${interviewMode}"
+Target role: "${interviewRole}"
+If mode is "Consulting case (short)", give a concise 2-3 sentence mini case prompt (e.g., profitability, market sizing, product launch, or client trade-off) that a candidate can answer in one written response.
+If mode is "Behavioral", ask a distinct behavioral question relevant to ${interviewRole}.
+Do NOT repeat topics already asked.
+Return JSON: { "question": "<the interview question>", "focusHint": "<4-6 word hint on what interviewers look for>" }`,
+        userPrompt: priorQuestions
+          ? `Previously asked questions:\n${priorQuestions}\n\nGenerate question #${currentQuestionIndex + 1}.`
+          : `Generate question #1.`
+      });
+
+      currentQuestion = data.question;
+      $("activeQuestionBadge").textContent = `${interviewMode} · ${interviewRole}`;
+      $("activeQuestionText").textContent = currentQuestion;
+      $("answerHelperText").textContent = data.focusHint ? `Interviewer focus: ${data.focusHint}` : "Be specific about your actions and outcome.";
+      $("interviewAnswerInput").value = "";
+      $("interviewAnswerInput").disabled = false;
+      $("submitAnswerBtn").disabled = false;
+      $("submitAnswerBtn").style.display = "inline-flex";
+      updateProgressSteps(currentQuestionIndex);
+      $("interviewLoading").style.display = "none";
+      $("interviewActiveArea").style.display = "block";
+    }
+
+    $("startInterviewBtn").addEventListener("click", async () => {
+      interviewRole = $("interviewRole").value;
+      interviewHistory = [];
+      currentQuestionIndex = 0;
+      showAlert("interviewSetupAlert", "");
+      $("interviewSummaryCard").style.display = "none";
+      $("interviewSetupCard").style.display = "none";
+
+      try {
+        await fetchNextInterviewQuestion();
+      } catch (err) {
+        $("interviewLoading").style.display = "none";
+        $("interviewSetupCard").style.display = "block";
+        showAlert("interviewSetupAlert", err.message);
+      }
+    });
+
+    $("resetInterviewEarlyBtn").addEventListener("click", () => {
+      $("interviewActiveArea").style.display = "none";
+      $("interviewSummaryCard").style.display = "none";
+      $("interviewSetupCard").style.display = "block";
+    });
+
+    $("submitAnswerBtn").addEventListener("click", async () => {
+      const answer = $("interviewAnswerInput").value.trim();
+      showAlert("interviewAnswerAlert", "");
+
+      if (answer.length < 15) {
+        showAlert("interviewAnswerAlert", "Write a bit more detail (at least a couple of sentences) so Gemini can evaluate your STAR breakdown.");
+        return;
+      }
+      if (containsSensitiveInfo(answer)) {
+        showAlert("interviewAnswerAlert", "Please remove any SSN or student ID numbers before submitting.");
+        return;
+      }
+
+      $("submitAnswerBtn").disabled = true;
+      $("interviewLoadingMsg").textContent = "Scoring STAR structure & preparing honest feedback...";
+      $("interviewLoading").style.display = "flex";
+
+      try {
+        const evalData = await callGeminiJSON({
+          systemPrompt: `
+Evaluate a student's answer to an internship interview question.
+Mode: "${interviewMode}" | Role: "${interviewRole}"
+Rate Situation, Task, Action, and Result each from 1 to 5 (integers). (For a short consulting case, map Context/Problem Framing -> Situation, Objective -> Task, Structured Analysis/Recommendation -> Action, Quantified Impact/Takeaway -> Result.)
+Also provide overallScore (number 1.0-5.0, e.g. 3.8), oneStrength (1 concise sentence), and oneTip (1 specific, actionable sentence on how to improve this answer).
+Be encouraging, honest, and concise. Never fabricate details the user didn't say.
+Return JSON:
+{
+  "star": { "situation": 1-5, "task": 1-5, "action": 1-5, "result": 1-5 },
+  "overallScore": <number 1-5>,
+  "oneStrength": "<concise sentence>",
+  "oneTip": "<specific tip to improve>"
+}`,
+          userPrompt: `Question: ${currentQuestion}\n\nStudent Answer: ${answer}`
+        });
+
+        interviewHistory.push({
+          question: currentQuestion,
+          answer,
+          evaluation: evalData
+        });
+
+        const s = Math.max(1, Math.min(5, Number(evalData.star?.situation) || 3));
+        const t = Math.max(1, Math.min(5, Number(evalData.star?.task) || 3));
+        const a = Math.max(1, Math.min(5, Number(evalData.star?.action) || 3));
+        const r = Math.max(1, Math.min(5, Number(evalData.star?.result) || 2));
+        const overall = Number(evalData.overallScore || ((s + t + a + r) / 4)).toFixed(1);
+
+        $("answerOverallScore").textContent = `${overall} / 5`;
+        $("starSVal").textContent = `${s}/5`;
+        $("starTVal").textContent = `${t}/5`;
+        $("starAVal").textContent = `${a}/5`;
+        $("starRVal").textContent = `${r}/5`;
+
+        $("fbStrongText").textContent = evalData.oneStrength || "";
+        $("fbTipText").textContent = evalData.oneTip || "";
+
+        $("interviewAnswerInput").disabled = true;
+        $("submitAnswerBtn").style.display = "none";
+        $("nextQuestionBtn").textContent = currentQuestionIndex === 3 ? "View Final Summary →" : "Next Question →";
+        $("answerFeedbackCard").style.display = "block";
+
+        ["starSBar", "starTBar", "starABar", "starRBar"].forEach((id) => ($(id).style.width = "0%"));
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            $("starSBar").style.width = `${s * 20}%`;
+            $("starTBar").style.width = `${t * 20}%`;
+            $("starABar").style.width = `${a * 20}%`;
+            $("starRBar").style.width = `${r * 20}%`;
+          }, 50);
+        });
+      } catch (err) {
+        showAlert("interviewAnswerAlert", err.message);
+        $("submitAnswerBtn").disabled = false;
+      } finally {
+        $("interviewLoading").style.display = "none";
+      }
+    });
+
+    $("nextQuestionBtn").addEventListener("click", async () => {
+      if (currentQuestionIndex < 3) {
+        currentQuestionIndex += 1;
+        try {
+          await fetchNextInterviewQuestion();
+        } catch (err) {
+          $("interviewLoading").style.display = "none";
+          $("interviewActiveArea").style.display = "block";
+          showAlert("interviewAnswerAlert", err.message);
+        }
+      } else {
+        // Show 4-question summary
+        $("interviewActiveArea").style.display = "none";
+        $("interviewLoadingMsg").textContent = "Summarizing your 4-question performance...";
+        $("interviewLoading").style.display = "flex";
+
+        const avg = (fn) =>
+          interviewHistory.reduce((sum, item) => sum + fn(item.evaluation), 0) / interviewHistory.length;
+
+        const avgS = avg((e) => Number(e.star?.situation) || 3);
+        const avgT = avg((e) => Number(e.star?.task) || 3);
+        const avgA = avg((e) => Number(e.star?.action) || 3);
+        const avgR = avg((e) => Number(e.star?.result) || 3);
+        const avgOverall = avg((e) => Number(e.overallScore) || 3);
+
+        try {
+          const summaryData = await callGeminiJSON({
+            systemPrompt: `
+Summarize a student's 4-question mock interview (${interviewMode} · ${interviewRole}).
+Return JSON:
+{
+  "topStrength": "<1-2 crisp sentences on their biggest recurring strength>",
+  "topThingToPractice": "<1-2 crisp sentences on the highest-impact thing to practice next>"
+}`,
+            userPrompt: JSON.stringify(
+              interviewHistory.map((h, i) => ({
+                qNum: i + 1,
+                question: h.question,
+                strength: h.evaluation.oneStrength,
+                tip: h.evaluation.oneTip,
+                star: h.evaluation.star
+              }))
+            )
+          });
+
+          $("summaryOverallScore").textContent = `${avgOverall.toFixed(1)} / 5`;
+          $("avgSVal").textContent = `${avgS.toFixed(1)}/5`;
+          $("avgTVal").textContent = `${avgT.toFixed(1)}/5`;
+          $("avgAVal").textContent = `${avgA.toFixed(1)}/5`;
+          $("avgRVal").textContent = `${avgR.toFixed(1)}/5`;
+          $("summaryTopStrength").textContent = summaryData.topStrength || "";
+          $("summaryTopPractice").textContent = summaryData.topThingToPractice || "";
+
+          $("interviewSummaryCard").style.display = "block";
+          ["avgSBar", "avgTBar", "avgABar", "avgRBar"].forEach((id) => ($(id).style.width = "0%"));
+          requestAnimationFrame(() => {
+            setTimeout(() => {
+              $("avgSBar").style.width = `${avgS * 20}%`;
+              $("avgTBar").style.width = `${avgT * 20}%`;
+              $("avgABar").style.width = `${avgA * 20}%`;
+              $("avgRBar").style.width = `${avgR * 20}%`;
+            }, 50);
+          });
+        } catch (err) {
+          // Graceful fallback summary using local averages if summary call fails
+          $("summaryOverallScore").textContent = `${avgOverall.toFixed(1)} / 5`;
+          $("avgSVal").textContent = `${avgS.toFixed(1)}/5`;
+          $("avgTVal").textContent = `${avgT.toFixed(1)}/5`;
+          $("avgAVal").textContent = `${avgA.toFixed(1)}/5`;
+          $("avgRVal").textContent = `${avgR.toFixed(1)}/5`;
+          $("summaryTopStrength").textContent = interviewHistory[0]?.evaluation?.oneStrength || "Clear engagement across all 4 prompts.";
+          $("summaryTopPractice").textContent = interviewHistory[interviewHistory.length - 1]?.evaluation?.oneTip || "Quantify outcomes in your Result statements.";
+          $("interviewSummaryCard").style.display = "block";
+        } finally {
+          $("interviewLoading").style.display = "none";
+        }
+      }
+    });
+
+    $("tryAgainBtn").addEventListener("click", () => {
+      $("interviewSummaryCard").style.display = "none";
+      $("interviewSetupCard").style.display = "block";
+    });
+
+    /* ==================== TAB 3: PITCH BUILDER ==================== */
+    function renderTimer() {
+      $("timerDisplay").textContent = `${timerSeconds}s`;
+      const fraction = (30 - timerSeconds) / 30;
+      $("timerRing").style.strokeDasharray = String(RING_CIRCUMFERENCE);
+      $("timerRing").style.strokeDashoffset = String(RING_CIRCUMFERENCE * fraction);
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerRunning = false;
+      $("timerToggleBtn").textContent = "Start";
+    }
+
+    function startTimer() {
+      if (timerSeconds <= 0) timerSeconds = 30;
+      stopTimer();
+      timerRunning = true;
+      $("timerToggleBtn").textContent = "Pause";
+      $("timerStatusTitle").textContent = "Read your 30-second pitch out loud";
+      $("timerStatusSub").textContent = "Pace yourself naturally — pause briefly after your intro hook.";
+      renderTimer();
+
+      timerInterval = setInterval(() => {
+        timerSeconds -= 1;
+        renderTimer();
+        if (timerSeconds <= 0) {
+          stopTimer();
+          $("timerStatusTitle").textContent = "Nice! Time's up (30s)";
+          $("timerStatusSub").textContent = "Did you finish comfortably with a pause to spare? Hit Reset to run it again.";
+        }
+      }, 1000);
+    }
+
+    $("buildPitchBtn").addEventListener("click", async () => {
+      const name = $("pitchName").value.trim();
+      const year = $("pitchYear").value;
+      const major = $("pitchMajor").value.trim();
+      const project = $("pitchProject").value.trim();
+      const target = $("pitchTarget").value.trim();
+
+      showAlert("pitchAlert", "");
+      if (!name || !major || !project || !target) {
+        showAlert("pitchAlert", "Please fill in your name, major, proud project/experience, and target role or company.");
+        return;
+      }
+      if (containsSensitiveInfo(`${name} ${major} ${project} ${target}`)) {
+        showAlert("pitchAlert", "Please remove any SSN or student ID numbers before submitting.");
+        return;
+      }
+
+      $("buildPitchBtn").disabled = true;
+      $("pitchLoading").style.display = "flex";
+      $("pitchResultsWrap").style.display = "none";
+      stopTimer();
+
+      try {
+        const data = await callGeminiJSON({
+          systemPrompt: `
+Write two natural, spoken-word elevator pitches for a Cornell student.
+1. "pitch30": ~75 words (65-85 words) for a 30-second intro. Natural conversational cadence, easy to say out loud, ends with a genuine bridge/question to the target company or role.
+2. "pitch15": ~35 words (28-42 words) ultra-crisp career fair line version.
+NEVER invent metrics, projects, or roles the student didn't provide.
+Return JSON: { "pitch30": "...", "pitch15": "..." }`,
+          userPrompt: `Name: ${name}\nYear: ${year} at Cornell University\nMajor: ${major}\nProject/Experience: ${project}\nTarget company/role: ${target}`
+        });
+
+        latestPitches.pitch30 = (data.pitch30 || "").trim();
+        latestPitches.pitch15 = (data.pitch15 || "").trim();
+
+        const countWords = (txt) => (txt ? txt.split(/\s+/).filter(Boolean).length : 0);
+        $("pitch30Text").textContent = latestPitches.pitch30;
+        $("pitch15Text").textContent = latestPitches.pitch15;
+        $("pitch30WordCount").textContent = `${countWords(latestPitches.pitch30)} words · ~30s`;
+        $("pitch15WordCount").textContent = `${countWords(latestPitches.pitch15)} words · ~15s`;
+
+        $("pitchResultsWrap").style.display = "block";
+        $("practiceStudio").style.display = "none";
+      } catch (err) {
+        showAlert("pitchAlert", err.message);
+      } finally {
+        $("pitchLoading").style.display = "none";
+        $("buildPitchBtn").disabled = false;
+      }
+    });
+
+    $("copyPitch30Btn").addEventListener("click", (e) => copyText(latestPitches.pitch30, e.currentTarget, "Copy"));
+    $("copyPitch15Btn").addEventListener("click", (e) => copyText(latestPitches.pitch15, e.currentTarget, "Copy"));
+
+    $("practiceBtn").addEventListener("click", () => {
+      $("practiceStudio").style.display = "flex";
+      timerSeconds = 30;
+      startTimer();
+    });
+
+    $("timerToggleBtn").addEventListener("click", () => {
+      if (timerRunning) stopTimer();
+      else startTimer();
+    });
+
+    $("timerResetBtn").addEventListener("click", () => {
+      stopTimer();
+      timerSeconds = 30;
+      $("timerStatusTitle").textContent = "Ready when you are";
+      $("timerStatusSub").textContent = "Click Start to begin your 30-second read-through.";
+      renderTimer();
+    });
+
+    /* ==================== INIT ==================== */
+    refreshApiStatusUI();
+    renderTimer();
+  </script>
+</body>
+</html>

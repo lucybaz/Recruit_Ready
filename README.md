@@ -1,0 +1,11 @@
+# Recruit Ready
+
+An AI career coach for members of Cornell's NSBE and Design Consulting at Cornell (DCC), built by the Gemini Campus Club at Cornell with Google AI Studio.
+
+- **Bullet Glow-Up:** rewrites resume bullets with stronger verbs and honest impact.
+- **Mock Interview:** one question at a time with STAR feedback.
+- **Pitch Builder:** 30-second and 15-second elevator pitches with a practice timer.
+
+Runs entirely in the browser. Each user connects their own Gemini API key from https://aistudio.google.com/apikey (stored only in their browser).
+
+Deploy: static site, no build step (`index.html`).
